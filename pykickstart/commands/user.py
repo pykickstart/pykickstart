@@ -20,7 +20,7 @@
 from pykickstart.errors import KickstartParseWarning
 from pykickstart.version import FC6, F8, F12, F19, F24
 from pykickstart.base import BaseData, KickstartCommand
-from pykickstart.options import KSOptionParser, commaSplit
+from pykickstart.options import KSOptionParser, commaSplit, quote_value
 
 import warnings
 from pykickstart.i18n import _
@@ -108,7 +108,7 @@ class F12_UserData(F8_UserData):
         retval = F8_UserData._getArgsAsStr(self)
 
         if self.gecos:
-            retval += " --gecos=\"%s\"" % (self.gecos,)
+            retval += " --gecos=%s" % quote_value(self.gecos)
 
         return retval
 

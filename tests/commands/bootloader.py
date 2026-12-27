@@ -34,6 +34,8 @@ class FC3_TestCase(CommandTest):
         # pass
         self.assert_parse("bootloader --append=rhgb", "bootloader --append=\"rhgb\" %s--location=mbr\n" % linear)
         self.assert_parse("bootloader --append=\"rhgb quiet\"", "bootloader --append=\"rhgb quiet\" %s--location=mbr\n" % linear)
+        self.assert_parse(r'bootloader --append="param=\"two words\" quiet"',
+                          r'bootloader --append="param=\"two words\" quiet" ' + linear + "--location=mbr\n")
         self.assert_parse("bootloader", "bootloader %s--location=mbr\n" % linear)
 
         if "--linear" in self.optionList and "--nolinear" in self.optionList:

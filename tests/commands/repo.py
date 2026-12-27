@@ -34,6 +34,9 @@ class FC6_TestCase(CommandTest):
         self.assert_parse("repo --name=blah --mirrorlist=http://www.domain.com",
                           "repo --name=\"blah\" --mirrorlist=http://www.domain.com\n")
 
+        repo = r'repo --name="The \"stable\" repository" --baseurl=http://www.domain.com'
+        self.assert_parse(repo, repo + "\n")
+
         # equality
         self.assertEqual(self.assert_parse("repo --name=left --baseurl=http://wherever"), self.assert_parse("repo --name=left --baseurl=http://wherever"))
         self.assertEqual(self.assert_parse("repo --name=left --baseurl=http://wherever"), self.assert_parse("repo --name=left --baseurl=http://somewhere"))

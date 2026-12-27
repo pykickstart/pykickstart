@@ -22,7 +22,7 @@ from pykickstart.version import versionToLongString, F40
 from pykickstart.version import FC6, F8, F11, F13, F14, F15, F21, F27, F30, F33
 from pykickstart.base import BaseData, KickstartCommand
 from pykickstart.errors import KickstartError, KickstartParseError, KickstartParseWarning
-from pykickstart.options import KSOptionParser, commaSplit, ksboolean
+from pykickstart.options import KSOptionParser, commaSplit, ksboolean, quote_value
 
 import warnings
 from pykickstart.i18n import _
@@ -58,7 +58,7 @@ class FC6_RepoData(BaseData):
 
     def __str__(self):
         retval = BaseData.__str__(self)
-        retval += "repo --name=\"%s\" %s\n" % (self.name, self._getArgsAsStr())
+        retval += "repo --name=%s %s\n" % (quote_value(self.name), self._getArgsAsStr())
         return retval
 
 class F8_RepoData(FC6_RepoData):

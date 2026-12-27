@@ -21,7 +21,7 @@ from pykickstart.version import RHEL5, RHEL6, versionToLongString
 from pykickstart.version import FC3, FC4, F8, F12, F14, F15, F17, F18, F19, F21, F29, F34, F39
 from pykickstart.base import KickstartCommand, RemovedCommand
 from pykickstart.errors import KickstartParseError
-from pykickstart.options import KSOptionParser, commaSplit
+from pykickstart.options import KSOptionParser, commaSplit, quote_value
 
 from pykickstart.i18n import _
 
@@ -49,7 +49,7 @@ class FC3_Bootloader(KickstartCommand):
         retval = ""
 
         if self.appendLine:
-            retval += " --append=\"%s\"" % self.appendLine
+            retval += " --append=%s" % quote_value(self.appendLine)
         if self.linear:
             retval += " --linear"
         if self.location:
@@ -179,7 +179,7 @@ class FC4_Bootloader(FC3_Bootloader):
     def _getArgsAsStr(self):
         retval = ""
         if self.appendLine:
-            retval += " --append=\"%s\"" % self.appendLine
+            retval += " --append=%s" % quote_value(self.appendLine)
         if self.location:
             retval += " --location=%s" % self.location
         if hasattr(self, "forceLBA") and self.forceLBA:
