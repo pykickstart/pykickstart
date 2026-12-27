@@ -34,7 +34,9 @@ This module exports three classes:
     KSOptionParser - A specialized subclass of ArgumentParser to be used
                      in BaseHandler subclasses.
 
-And it exports two functions:
+It also provides helper functions:
+
+    quote_value - Quote an option value for writing to a kickstart file.
 
     commaSplit - A function to be used as the type= argument to any arguments
                  that take a single string that may be split on commas, resulting
@@ -53,6 +55,10 @@ from pykickstart.errors import KickstartParseError, KickstartDeprecationWarning
 from pykickstart.version import versionToLongString
 
 from pykickstart.i18n import _
+
+def quote_value(value):
+    """Quote a value so shlex.split can read it back without losing escapes."""
+    return '"%s"' % value.replace("\\", "\\\\").replace('"', r'\"')
 
 def commaSplit(value):
     return list(filter(None, [v.strip() for v in value.split(',')]))

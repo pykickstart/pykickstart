@@ -123,6 +123,9 @@ class F12_TestCase(F8_TestCase):
         # pass
         self.assert_parse("user --name=user --gecos=\"User Name\"", "user --name=user --gecos=\"User Name\"\n")
 
+        user = r'user --name=user --gecos="Sam \"Jo\" Lee\\\\"'
+        self.assert_parse(user, user + "\n")
+
 class F19_TestCase(F12_TestCase):
     def runTest(self):
         # run F12 test case
